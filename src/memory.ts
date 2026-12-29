@@ -19,3 +19,7 @@ export function createMemory(file?: string) {
     },
   };
 }
+
+export function createMeaningMemory(sentences:string[]){
+  
+}
