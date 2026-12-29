@@ -15,7 +15,7 @@ const FACT_SCHEMA = {
 };
 
 // Only the part of the SDK client we use, so a test can pass a fake one.
-type ModelClient = {
+ export type ModelClient = {
   messages: {
     create(
       params: Anthropic.MessageCreateParamsNonStreaming,
@@ -29,7 +29,7 @@ const SYSTEM = `Pick out lasting facts about the user from their message.
 Reply with JSON only, like {"facts": ["..."]}.`;
 
 // 1. Send the user's message to the model
-function askModel(message: string, client: ModelClient) {
+export function askModel(message: string, client: ModelClient) {
   return client.messages.create({
     model: MODEL,
     max_tokens: 16000,
@@ -45,7 +45,7 @@ function askModel(message: string, client: ModelClient) {
 }
 
 // 2. Find the text in the reply, skipping other blocks such as thinking
-function getText(reply: Anthropic.Message) {
+export function getText(reply: Anthropic.Message) {
   for (const block of reply.content) {
     if (block.type === "text") {
       return block.text;
@@ -54,7 +54,7 @@ function getText(reply: Anthropic.Message) {
 }
 
 // 3. Turn the JSON text into a list
-function parseFacts(text: string): string[] {
+export function parseFacts(text: string): string[] {
   const data = JSON.parse(text);
   return data.facts;
 }

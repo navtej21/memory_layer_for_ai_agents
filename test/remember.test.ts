@@ -3,6 +3,7 @@ import { createMemory } from "../src/memory";
 import { remember } from "../src/remember";
 
 
+
 test("saves the fact from a message to memory",async ()=>{
 
     const client = {
