@@ -1,12 +1,17 @@
 import { expect, test } from "bun:test";
 import { CASES, FACTS } from "../src/questions";
 
-test("there are 20 questions", () => {
-  expect(CASES.length).toBe(20);
+test("there are 30 questions, 10 of them unanswerable", () => {
+  expect(CASES.length).toBe(30);
+  expect(CASES.filter((c) => c.expected === null).length).toBe(10);
 });
 
-test("every right answer is one of the facts", () => {
+test("every right answer is one of the facts, or nothing", () => {
   for (const { expected } of CASES) {
-    expect(FACTS).toContain(expected);
+    if (expected !== null) expect(FACTS).toContain(expected);
   }
+});
+
+test("there are look-alike facts to confuse the search", () => {
+  expect(FACTS.length).toBe(16);
 });

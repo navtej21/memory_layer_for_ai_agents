@@ -9,6 +9,13 @@ export const FACTS = [
   "Is learning Spanish",
   "Has a younger sister called Meera",
   "Prefers travelling by train",
+  // Look-alikes: close in topic to a fact above, but never the right answer
+  "Used to live in Mumbai",
+  "Their brother loves football",
+  "Their mother is a doctor",
+  "Their friend has a cat",
+  "Drinks coffee at the office",
+  "Is planning a trip to Japan",
 ];
 
 export const CASES = [
@@ -32,4 +39,15 @@ export const CASES = [
   { question: "Do they have any siblings?", expected: FACTS[8]! },
   { question: "Do they like travelling by train?", expected: FACTS[9]! },
   { question: "How should I book their journey?", expected: FACTS[9]! },
+  // Nothing stored answers these: the right reply is "I don't know"
+  { question: "What is their salary?", expected: null },
+  { question: "What car do they drive?", expected: null },
+  { question: "When is their birthday?", expected: null },
+  { question: "What is their blood type?", expected: null },
+  { question: "Are they married?", expected: null },
+  { question: "Which phone do they use?", expected: null },
+  { question: "What is their favourite movie?", expected: null },
+  { question: "How tall are they?", expected: null },
+  { question: "Which bank do they use?", expected: null },
+  { question: "What is their shoe size?", expected: null },
 ];

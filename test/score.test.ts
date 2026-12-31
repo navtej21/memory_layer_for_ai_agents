@@ -12,3 +12,17 @@ test("counts the questions where the top result is the expected fact", async () 
 
   expect(result).toEqual({ correct: 1, total: 2, missed: ["Which city are they in?"] });
 });
+
+test("an unanswerable question is correct only when nothing comes back", async () => {
+  const cases = [
+    { question: "What car do they drive?", expected: null },
+    { question: "What is their salary?", expected: null },
+  ];
+  const search = (question: string) =>
+    question.includes("salary") ? ["Works as a nurse"] : [];
+
+  const result = await score(search, cases);
+
+  expect(result.correct).toBe(1);
+  expect(result.missed).toEqual(["What is their salary?"]);
+});

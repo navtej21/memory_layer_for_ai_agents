@@ -1,4 +1,4 @@
-export type Case = { question: string; expected: string };
+export type Case = { question: string; expected: string | null }; // null = should say "I don't know"
 
 type Search = (question: string) => string[] | Promise<string[]>;
 
@@ -8,7 +8,7 @@ export async function score(search: Search, cases: Case[]) {
 
   for (const { question, expected } of cases) {
     const [top] = await search(question);
-    if (top === expected) correct++;
+    if ((top ?? null) === expected) correct++;
     else missed.push(question);
   }
 
